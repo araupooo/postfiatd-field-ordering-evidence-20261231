@@ -32,7 +32,7 @@ field definitions beyond type codes, and value encodings are out of scope.
    Case V05 expected=[240, 255] for length 12480. Cases V01-V10 (model).
 5. Serialization equality/divergence (model only): sorting by field_code makes
    input order irrelevant (S01 hex 24026101, S02 True), a VL field carries its
-   length prefix after the field ID (S03 hex 7020026162), and prefix widths
+   length prefix after the field ID (S03 hex 7014026162), and prefix widths
    transition 1,1,2,2,3,3 across the boundaries (S04).
 
 ## Reproduce
