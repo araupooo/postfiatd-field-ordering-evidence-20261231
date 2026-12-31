@@ -1,0 +1,44 @@
+name: generate-evidence
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run harness
+        run: |
+          mkdir -p logs
+          python3 harness.py | tee logs/harness.log
+          grep -q "failed=0" logs/harness.log
+          grep -q "HARNESS OK" logs/harness.log
+      - name: Clean-copy rerun
+        run: |
+          mkdir -p /tmp/clean-copy
+          cp harness.py /tmp/clean-copy/harness.py
+          python3 /tmp/clean-copy/harness.py > logs/clean-copy.log
+          cmp logs/harness.log logs/clean-copy.log
+          echo "cmp logs/harness.log logs/clean-copy.log: byte-identical" > logs/clean-copy-check.log
+          cat logs/clean-copy-check.log
+      - name: Verify upstream pin
+        run: bash scripts/verify_upstream.sh | tee logs/upstream-pin.log
+      - name: Manifest and tamper check
+        run: |
+          FILES="README.md REPORT.md INDEX.md harness.py scripts/verify_upstream.sh ci-evidence.md .github/workflows/evidence.yml .github/workflows/verify.yml .github/workflows/tamper.yml logs/harness.log logs/clean-copy.log logs/clean-copy-check.log logs/upstream-pin.log"
+          sha256sum $FILES > MANIFEST.sha256
+          echo "# tamper" >> harness.py
+          sha256sum -c MANIFEST.sha256 > logs/tamper.log 2>&1 || true
+          cat logs/tamper.log
+          git checkout -- harness.py
+          sha256sum $FILES logs/tamper.log > MANIFEST.sha256
+          cat MANIFEST.sha256
+          sha256sum -c MANIFEST.sha256
+      - name: Commit evidence
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logs MANIFEST.sha256
+          git commit -m "Generate field-ordering evidence logs and manifest"
+          git push
