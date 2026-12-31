@@ -21,7 +21,7 @@ Model only: harness.py does not execute postfiatd.
 | VL length 918745 rejected | V08 | True | src/libxrpl/protocol/Serializer.cpp:225-257 |
 | serialization sorted hex | S01 | 24026101 | include/xrpl/protocol/SField.h:113-124 |
 | input order does not change serialization | S02 | True | include/xrpl/protocol/SField.h:113-124 |
-| VL field serialization hex | S03 | 7020026162 | src/libxrpl/protocol/Serializer.cpp:225-257 |
+| VL field serialization hex | S03 | 7014026162 | src/libxrpl/protocol/Serializer.cpp:225-257 |
 | prefix widths across boundaries | S04 | [1, 1, 2, 2, 3, 3] | src/libxrpl/protocol/Serializer.cpp:259-272 |
 
 All 30 cases (F01-F16, V01-V10, S01-S04) are in harness.py; unedited output
