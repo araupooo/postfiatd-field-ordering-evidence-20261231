@@ -86,7 +86,7 @@ CASES = [
     ("V10", lambda: decode_vl([241, 0, 0]), 12481),
     ("S01", lambda: serialize([(6, 1, b"\x01"), (2, 4, b"\x02")]).hex(), "24026101"),
     ("S02", lambda: serialize([(2, 4, b"\x02"), (6, 1, b"\x01")]) == serialize([(6, 1, b"\x01"), (2, 4, b"\x02")]), True),
-    ("S03", lambda: serialize([(7, 20, b"ab")]).hex(), "7020026162"),
+    ("S03", lambda: serialize([(7, 20, b"ab")]).hex(), "7014026162"),
     ("S04", lambda: [len(vl_prefix(n)) for n in (0, 192, 193, 12480, 12481, 918744)], [1, 1, 2, 2, 3, 3]),
 ]
 
