@@ -1,0 +1,1 @@
+cmp logs/harness.log logs/clean-copy.log: byte-identical

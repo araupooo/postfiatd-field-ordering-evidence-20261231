@@ -1,0 +1,35 @@
+pin=0085a1ff885d6a446369cf73a4430f75af22be55
+model=field-ordering synthetic; postfiatd not executed
+F01 PASS expected=131076 got=131076
+F02 PASS expected=393217 got=393217
+F03 PASS expected=[(2, 4), (2, 20), (6, 1)] got=[(2, 4), (2, 20), (6, 1)]
+F04 PASS expected=[(2, 4), (2, 20)] got=[(2, 4), (2, 20)]
+F05 PASS expected=[(2, 255), (3, 1)] got=[(2, 255), (3, 1)]
+F06 PASS expected=[36] got=[36]
+F07 PASS expected=[255] got=[255]
+F08 PASS expected=[15, 16] got=[15, 16]
+F09 PASS expected=[240, 16] got=[240, 16]
+F10 PASS expected=[0, 16, 16] got=[0, 16, 16]
+F11 PASS expected=[17] got=[17]
+F12 PASS expected=[112, 20] got=[112, 20]
+F13 PASS expected=[2, 19] got=[2, 19]
+F14 PASS expected=[0, 19, 20] got=[0, 19, 20]
+F15 PASS expected=True got=True
+F16 PASS expected=True got=True
+V01 PASS expected=[0] got=[0]
+V02 PASS expected=[192] got=[192]
+V03 PASS expected=[193, 0] got=[193, 0]
+V04 PASS expected=[194, 0] got=[194, 0]
+V05 PASS expected=[240, 255] got=[240, 255]
+V06 PASS expected=[241, 0, 0] got=[241, 0, 0]
+V07 PASS expected=[254, 212, 23] got=[254, 212, 23]
+V08 PASS expected=True got=True
+V09 PASS expected=12480 got=12480
+V10 PASS expected=12481 got=12481
+S01 PASS expected='24026101' got='24026101'
+S02 PASS expected=True got=True
+S03 PASS expected='7014026162' got='7014026162'
+S04 PASS expected=[1, 1, 2, 2, 3, 3] got=[1, 1, 2, 2, 3, 3]
+cases=30 passed=30 failed=0
+results_sha256=1696ef31eb43d6961f9234ef4a91a6ec057c3195786bec8836dada5881cd1b62
+HARNESS OK
